@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人室内设计作品集</title>
+    <style>
+        /* 基础样式保持不变 */
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 0; background-color: #fafafa; color: #333; line-height: 1.6; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 5%; background-color: #fff; }
+        header h1 { margin: 0; font-size: 1.5rem; font-weight: 300; letter-spacing: 2px; }
+        nav a { text-decoration: none; color: #666; margin-left: 2rem; font-size: 0.9rem; transition: color 0.3s ease; }
+        nav a:hover { color: #000; }
+
+        .hero { height: 70vh; display: flex; align-items: center; justify-content: center; background-color: #e0e0e0; background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; color: white; text-align: center; }
+        .hero h2 { font-size: 3rem; font-weight: 400; letter-spacing: 4px; background: rgba(0, 0, 0, 0.3); padding: 1rem 2rem; }
+
+        .portfolio { padding: 4rem 5%; }
+        .portfolio-title { text-align: center; font-size: 2rem; font-weight: 300; margin-bottom: 3rem; letter-spacing: 1px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        
+        .grid-item { position: relative; overflow: hidden; aspect-ratio: 4/3; background-color: #eee; cursor: pointer; }
+        .grid-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .grid-item:hover img { transform: scale(1.05); }
+        .project-info { position: absolute; bottom: 0; left: 0; width: 100%; padding: 1rem; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; box-sizing: border-box; opacity: 0; transition: opacity 0.3s ease; }
+        .grid-item:hover .project-info { opacity: 1; }
+        .project-info h3 { margin: 0 0 5px 0; font-size: 1.1rem; font-weight: 400; }
+
+        footer { text-align: center; padding: 3rem 5%; background-color: #fff; color: #999; font-size: 0.8rem; }
+
+        /* 弹窗样式保持不变 */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); overflow: auto; }
+        .modal-content { background-color: #fff; margin: 5% auto; padding: 30px; width: 80%; max-width: 800px; border-radius: 8px; position: relative; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-btn:hover, .close-btn:focus { color: #000; text-decoration: none; }
+        .modal-content h2 { margin-top: 0; font-weight: 400; }
+        .modal-content p { color: #555; line-height: 1.8; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>YOUR NAME</h1>
+        <nav>
+            <a href="#projects">作品</a>
+            <a href="#about">关于</a>
+            <a href="#contact">联系我</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>重塑空间体验</h2>
+    </section>
+
+    <section id="projects" class="portfolio">
+        <h2 class="portfolio-title">精选项目</h2>
+        <div class="grid">
+            
+            <div class="grid-item" onclick="openModal('modal1')">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80" alt="商业售楼处设计">
+                <div class="project-info">
+                    <h3>现代商业售楼处</h3>
+                    <span>商业空间 / 2026 (点击查看)</span>
+                </div>
+            </div>
+            
+            <div class="grid-item" onclick="openModal('modal2')">
+                <img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=600&q=80" alt="极简平层住宅">
+                <div class="project-info">
+                    <h3>极简大平层</h3>
+                    <span>住宅空间 / 2025 (点击查看)</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>hello@yourdomain.com | 123-456-7890</p>
+        <p>© 2026 Your Name Interior Design. All rights reserved.</p>
+    </footer>
+
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal1')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="售楼处" style="width:100%; height:auto; border-radius: 4px; margin-bottom: 20px;">
+            <h2>现代商业售楼处设计</h2>
+            <p><strong>空间规划：</strong>注重隐私与面对面交互的平衡。办公区办公桌呈三人一组排列以确保隐私；核心区域设置了 4 组洽谈桌；财务室专门设计为面对面的交互布局；模型区的沙盘尺寸设定为 3000*2500mm。</p>
+            <p><strong>平面改造细节：</strong>为优化动线，将卫生间移至原储藏室位置（并取消储藏室），确保其大小合适。同时，左侧窗户及右侧第二扇门被改造为实体墙，并移除了右下角的装饰柜，使整体视觉和空间利用更加极致。</p>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal2')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="极简大平层" style="width:100%; height:auto; border-radius: 4px; margin-bottom: 20px;">
+            <h2>极简大平层住宅</h2>
+            <p><strong>设计理念：</strong>以“留白”为核心，去除一切不必要的装饰线脚，通过微水泥和隐形门设计，打造纯粹的居住空间。</p>
+            <p><strong>光影处理：</strong>采用无主灯设计，结合大面积落地窗引入的自然光，让材质本身的纹理成为空间最好的装饰。</p>
+        </div>
+    </div>
+
+    <script>
+        // 打开对应的弹窗
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        // 关闭对应的弹窗
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+
+        // 点击黑色背景区域，自动关闭所有弹窗
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
